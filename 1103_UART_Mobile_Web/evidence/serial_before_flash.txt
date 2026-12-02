@@ -1,0 +1,1 @@
+COM5 opened; no received bytes in 8 seconds. No TX performed.

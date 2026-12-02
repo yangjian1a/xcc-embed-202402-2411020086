@@ -1,0 +1,36 @@
+from pathlib import Path
+import xml.etree.ElementTree as ET
+root=Path(r'D:\Yangjian\UART_TIME_TH_WebLab')
+p=root/'Core/Src/lcd.c';s=p.read_text(encoding='utf-8-sig');old='''        for(uint8_t row=0;row<8;++row)for(uint8_t col=0;col<6;++col){
+            uint16_t c=(col<5 && (font[index][col]&(1U<<row)))?foreground:background;
+            LCD_Fill((uint16_t)(x+col*scale),(uint16_t)(y+row*scale),
+                     (uint16_t)(x+(col+1U)*scale),(uint16_t)(y+(row+1U)*scale),c);
+        }''';new='''        Window(x,y,(uint16_t)(x+6U*scale-1U),(uint16_t)(y+8U*scale-1U));
+        for(uint8_t row=0;row<8;++row) for(uint8_t sy=0;sy<scale;++sy)
+            for(uint8_t col=0;col<6;++col){
+                uint16_t c=(col<5 && (font[index][col]&(1U<<row)))?foreground:background;
+                for(uint8_t sx=0;sx<scale;++sx) lcd_data(c);
+            }''';assert old in s;p.write_text(s.replace(old,new),encoding='utf-8')
+p=root/'Core/Src/app.c';s=p.read_text(encoding='utf-8-sig');s=s.replace('''    if(has_sample) sprintf(buf,"TEMP: %.1f C       ",temperature);
+    else strcpy(buf,"TEMP: -- C         ");''','''    if(has_sample){ int32_t v=(int32_t)(temperature*10.0f+(temperature>=0?0.5f:-0.5f));
+        sprintf(buf,"TEMP: %s%ld.%01ld C     ",v<0?"-":"",(long)(v<0?-v:v)/10,(long)(v<0?-v:v)%10); }
+    else strcpy(buf,"TEMP: -- C         ");''');s=s.replace('''    if(has_sample) sprintf(buf,"HUMI: %.1f %%RH     ",humidity);
+    else strcpy(buf,"HUMI: -- %RH       ");''','''    if(has_sample){ uint32_t v=(uint32_t)(humidity*10.0f+0.5f);
+        sprintf(buf,"HUMI: %lu.%01lu %%RH   ",(unsigned long)(v/10U),(unsigned long)(v%10U)); }
+    else strcpy(buf,"HUMI: -- %RH       ");''');s=s.replace('''            sprintf(line,"ENV,%.1f,%.1f\\r\\n",temperature,humidity); Send(line);''','''            { int32_t t10=(int32_t)(temperature*10.0f+(temperature>=0?0.5f:-0.5f));
+              uint32_t h10=(uint32_t)(humidity*10.0f+0.5f);
+              sprintf(line,"ENV,%s%ld.%01ld,%lu.%01lu\\r\\n",t10<0?"-":"",
+                (long)(t10<0?-t10:t10)/10,(long)(t10<0?-t10:t10)%10,
+                (unsigned long)(h10/10U),(unsigned long)(h10%10U)); Send(line); }''');p.write_text(s,encoding='utf-8')
+p=root/'gateway.py';s=p.read_text(encoding='utf-8-sig');old='''        with self.lock: result=dict(self.state); result["history"]=list(self.history); return result''';new='''        with self.lock:
+            result=dict(self.state); result["history"]=list(self.history)
+            result["sensor_detail"]=result["sensor"]
+            if not result["connected"]: result["sensor"]="disconnected"
+            return result''';assert old in s;p.write_text(s.replace(old,new),encoding='utf-8')
+p=root/'web/index.html';s=p.read_text(encoding='utf-8-sig');s=s.replace("s.sensor==='error'?'???????????':'??????'", "s.sensor==='error'?'???????????':s.sensor==='disconnected'?'????':'??????'");p.write_text(s,encoding='utf-8')
+p=root/'MDK-ARM/UART_TIME_TH.uvprojx';tree=ET.parse(p);t=tree.find('./Targets/Target');
+for tag,start,size,kind in [('OCR_RVCT4','0x08000000','0x80000','1'),('OCR_RVCT9','0x20000000','0x20000','0'),('OCR_RVCT10','0x2001C000','0x0','0')]:
+ e=t.find('.//'+tag)
+ if e is not None:e.find('Type').text=kind;e.find('StartAddress').text=start;e.find('Size').text=size
+tree.write(p,encoding='utf-8',xml_declaration=True)
+print('Patched LCD throughput, float-free telemetry formatting, disconnect status, and Keil memory regions.')

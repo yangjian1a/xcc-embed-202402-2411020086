@@ -1,0 +1,4 @@
+Keil executable: D:\Mdk5\UV4\UV4.exe
+Multiple batch build launches returned decimal 3221225477 (0xC0000005).
+One earlier build used ARMCC 5.06 and reached linking; its memory overlap was corrected afterward.
+No successful AC6 build or flash download has been observed.

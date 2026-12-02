@@ -1,0 +1,14 @@
+[
+  {
+    "original_path": "D:\\Yangjian\\UART_TIME_TH\\Core\\Src\\main.c",
+    "sha256": "102c180138d7106ea4134fd5dd0ce8df5bf6d9c075e0918cdd50fb2def1b2fd5"
+  },
+  {
+    "original_path": "D:\\Yangjian\\UART_TIME_TH\\MDK-ARM\\UART_TIME_TH.uvprojx",
+    "sha256": "ba6b7fd5e6f04cc462150dfa38aa7cd226e8699d1468697add49a2d2763ff48f"
+  },
+  {
+    "original_path": "D:\\Yangjian\\UART_TIME_TH\\UART_TIME_TH.ioc",
+    "sha256": "c07f9c0b03da00f0c894aa5e37fcffa03dd4cb020cf26948dfcbdc3fe79db8e4"
+  }
+]

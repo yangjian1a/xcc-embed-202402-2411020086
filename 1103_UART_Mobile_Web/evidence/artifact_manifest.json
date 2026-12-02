@@ -1,0 +1,32 @@
+[
+  {
+    "path": "Core\\Src\\app.c",
+    "sha256": "86b8702b2b20de3a4229c20710c71de1286fbde02621118e21382074b37138a7",
+    "size": 7739
+  },
+  {
+    "path": "Core\\Src\\dht11.c",
+    "sha256": "92943d4b045e73dc3a941259467dbb9e40204fabb8ba9fc9de426c44b1b581a3",
+    "size": 2170
+  },
+  {
+    "path": "Core\\Src\\lcd.c",
+    "sha256": "f6111c5c2bb3d634539359aaed0bd3bbe410a3e2b45aef6803f5ae57700f72df",
+    "size": 4731
+  },
+  {
+    "path": "gateway.py",
+    "sha256": "655980b76d173f2f8976d99d8c8ee8ff1810f3b265e12ade920062e05ed2ba6f",
+    "size": 10353
+  },
+  {
+    "path": "web\\index.html",
+    "sha256": "8c285ed6fb1488159c924359aa5fba491e0dc060d93b9a0c92abf606279eb10f",
+    "size": 7090
+  },
+  {
+    "path": "MDK-ARM\\Build_AC5_Verification\\UART_TIME_TH.hex",
+    "sha256": "040153293ca10eab9eb2315c9cf55982978e46928fe975261cd61381ac75164d",
+    "size": 35638
+  }
+]

@@ -1,0 +1,1 @@
+{"pid": 13904, "command": "runtime\\python.exe -B gateway.py --port COM5 --baud 115200 --http-port 8765"}

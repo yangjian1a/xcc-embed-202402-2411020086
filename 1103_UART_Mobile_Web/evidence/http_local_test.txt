@@ -1,0 +1,18 @@
+GET / => 200
+GET /api/state => 200
+Source: actual running local HTTP gateway; not hardware measurements.
+{
+  "connected": true,
+  "sensor": "waiting",
+  "temperature": null,
+  "humidity": null,
+  "received_at": null,
+  "last_line": "STM32F407 UART echo ready",
+  "time_sync": "idle",
+  "time_message": "尚未校时",
+  "port": "COM5",
+  "transport_error": null,
+  "freshness": "missing",
+  "age_seconds": null,
+  "history": []
+}

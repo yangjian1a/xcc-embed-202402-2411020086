@@ -1,0 +1,1 @@
+Live COM5 gateway received: STM32F407 UART echo ready. No ENV measurements; old echo firmware still running.
